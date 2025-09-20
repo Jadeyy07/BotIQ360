@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: botiq360-backend
+    env: docker
+    plan: free
+    repo: https://github.com/Jadeyy07/botiq360
+    branch: main
+    rootDir: backend
+    dockerfilePath: backend/Dockerfile
+    envVars:
+      - key: PORT
+        value: 4000
+
+  - type: web
+    name: botiq360-frontend
+    env: docker
+    plan: free
+    repo: https://github.com/Jadeyy07/botiq360
+    branch: main
+    rootDir: frontend
+    dockerfilePath: frontend/Dockerfile
+    envVars:
+      - key: VITE_API_URL
+        value: https://botiq360-backend.onrender.com
